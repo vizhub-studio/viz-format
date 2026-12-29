@@ -1,0 +1,36 @@
+{
+  "name": "@vizhub/viz-format",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "FORMAT.md",
+    "LICENSE",
+    "fixture.js"
+  ],
+  "scripts": {
+    "test": "node --test index.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "description": "Read, write and validate portable editable .viz archives without executing their contents.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vizhub-studio/viz-format.git"
+  },
+  "homepage": "https://github.com/vizhub-studio/viz-format#readme"
+}
