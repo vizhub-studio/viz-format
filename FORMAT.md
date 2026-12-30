@@ -1,4 +1,4 @@
-# Portable viz archive: schema 2, stored ZIP profile
+# Portable viz archive: schema 1, stored ZIP profile
 
 This is the first supported portable `.viz` profile. It has no Studio or
 Runtime dependency. A document is a standard single-disk ZIP32 archive with a
@@ -11,7 +11,7 @@ All fields below are required except the explicitly optional fields.
 Object keys are unique; unknown fields, including extensions, are rejected
 rather than silently discarded by a limited reader.
 
-- `format: "viz"`, `schemaVersion: 2`.
+- `format: "viz"`, `schemaVersion: 1`.
 - `title` (nonempty string), optional `description`, `license`, `attribution` (strings).
   Missing license means unspecified. Metadata is descriptive, not an ACL or identity.
 - `entry`: inventoried path with role source. A minimal consumer can limit this

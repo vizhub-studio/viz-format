@@ -65,7 +65,7 @@ test("round trip through same browser-compatible byte interface; no dependency f
     const { format, schemaVersion, files: inventory, ...metadata } = manifest;
     const { files: inputFiles, ...inputMetadata } = f;
     assert.equal(format, "viz");
-    assert.equal(schemaVersion, 2);
+    assert.equal(schemaVersion, 1);
     assert.deepEqual(metadata, inputMetadata);
     assert.deepEqual(
       inventory.map((x) => x.path),
@@ -197,11 +197,11 @@ test("CRC-valid but corrupt manifest: digest, unknown version, old version, exte
       /SHA-256 mismatch/,
     ],
     [
-      (s) => s.replace('"schemaVersion": 2', '"schemaVersion": 9'),
+      (s) => s.replace('"schemaVersion": 1', '"schemaVersion": 9'),
       /Unsupported viz format\/version/,
     ],
     [
-      (s) => s.replace('"schemaVersion": 2', '"schemaVersion": 1'),
+      (s) => s.replace('"schemaVersion": 1', '"schemaVersion": 0'),
       /Unsupported viz format\/version/,
     ],
     [(s) => s.replace('"description"', '"x-extension"'), /Unknown field/],

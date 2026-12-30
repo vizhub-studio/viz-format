@@ -141,8 +141,8 @@ function pinnedLocator(value) {
 function validateManifest(m) {
   invalid(m && typeof m === "object" && !Array.isArray(m), "Invalid manifest");
   unsupported(
-    m.format === "viz" && m.schemaVersion === 2,
-    "Unsupported viz format/version; expected viz schemaVersion 2",
+    m.format === "viz" && m.schemaVersion === 1,
+    "Unsupported viz format/version; expected viz schemaVersion 1",
   );
   object(
     m,
@@ -566,7 +566,7 @@ export async function writeViz(input, overrides) {
   // Normalize metadata through JSON; validate before writing, including any optional keys.
   const manifest = {
     format: "viz",
-    schemaVersion: 2,
+    schemaVersion: 1,
     ...input,
     files: payloads.map(({ bytes, ...f }) => ({
       ...f,
