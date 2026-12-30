@@ -2,7 +2,7 @@
 
 This is the first supported portable `.viz` profile. It has no Studio or
 Runtime dependency. A document is a standard single-disk ZIP32 archive with a
-root `vizhub-export.json` UTF-8 manifest (no BOM) and inventoried payload files.
+root `viz.json` UTF-8 manifest (no BOM) and inventoried payload files.
 It is editable offline, but it is not a promise of offline or successful replay.
 
 ## Manifest
@@ -98,17 +98,3 @@ Omit absent optional properties. Pinned dependencies and limitations survive
 a save unless the editor intentionally changes them. The writer computes
 length and SHA-256 from actual bytes. Do not execute imported code during
 inspection or save; preview requires a separate, authorized sandbox process.
-
-## Migration
-
-A legacy v1 manifest or a manifestless ZIP is not schema 2. Route those through
-a consciously selected legacy import flow with truthful metadata; never fall
-back from corrupt or unknown-version .viz to permissive extraction. Preserve
-legacy export behavior separately. Do not claim dependencies are pinned or
-replayable because the archive exists. Code can be inspectable even when its
-pinned CDN reference no longer exists.
-
-Package versions and manifest schema versions are independent. Compatibility
-with the published shared manifest declarations is checked in CI.
-The fixture uses a reserved .invalid domain intentionally; successful validation
-does not require that artifact to resolve.

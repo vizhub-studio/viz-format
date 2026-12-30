@@ -1,6 +1,6 @@
 # Viz Format
 
-A portable, editable `.viz` document is a ZIP of authored source, project data and assets, with a versioned JSON manifest. External libraries are referenced, not bundled. Reading a file neither fetches dependencies nor runs code.
+A portable, editable `.viz` document is a ZIP of authored source, project data and assets, with a versioned `viz.json` manifest at its root. External libraries are referenced, not bundled. Reading a file neither fetches dependencies nor runs code.
 
 [Format specification and compatibility rules](FORMAT.md) · [Shared manifest types](https://github.com/vizhub-studio/viz-types) · [MIT license](LICENSE)
 
