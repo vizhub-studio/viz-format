@@ -38,7 +38,7 @@ function locate(archive, name) {
   throw Error("fixture missing member");
 }
 function replaceManifest(archive, transform) {
-  const { p, local, start, size, view } = locate(archive, "vizhub-export.json");
+  const { p, local, start, size, view } = locate(archive, "viz.json");
   const bytes = text(
     transform(readText(archive.subarray(start, start + size))),
   );
@@ -58,6 +58,9 @@ test("round trip through same browser-compatible byte interface; no dependency f
   try {
     const archive = await writeViz(f);
     assert.equal(new DataView(archive.buffer).getUint32(0, true), 0x04034b50);
+    // Check the actual ZIP entry, not just agreement between reader and writer.
+    const root = locate(archive, "viz.json");
+    assert.equal(root.local, 0);
     const { manifest, files } = await readViz(archive);
     const { format, schemaVersion, files: inventory, ...metadata } = manifest;
     const { files: inputFiles, ...inputMetadata } = f;
@@ -119,7 +122,7 @@ test("portable paths, aliases, file-directory collisions and reserved name", asy
     "Data/extra.csv",
     "data",
     "NUL.txt",
-    "vizhub-export.json",
+    "viz.json",
     "café.js",
     "empty//x",
     "trailing-linebreak.js\n",

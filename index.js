@@ -2,7 +2,7 @@
 // MIT; a byte-only reader/writer for the portable viz ZIP32 storage profile.
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
-const MANIFEST = "vizhub-export.json";
+const MANIFEST = "viz.json";
 export const limits = Object.freeze({
   maxArchiveBytes: 26 * 1024 * 1024,
   maxMemberBytes: 10 * 1024 * 1024,
@@ -519,7 +519,7 @@ function zipStored(members, lim) {
 export async function readViz(input, overrides) {
   const lim = bounded(overrides);
   const members = unzipStored(input, lim);
-  invalid(members.has(MANIFEST), "Missing root vizhub-export.json");
+  invalid(members.has(MANIFEST), "Missing root viz.json");
   const manifest = parseManifest(members.get(MANIFEST));
   validateManifest(manifest);
   invalid(
