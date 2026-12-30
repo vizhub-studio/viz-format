@@ -21,7 +21,7 @@ export type PortableVizDependency = {
 export type PortableVizLimitation = { code: string; path?: string };
 export type PortableVizManifest = {
   format: "viz";
-  schemaVersion: 2;
+  schemaVersion: 1;
   title: string;
   description?: string;
   license?: string;
